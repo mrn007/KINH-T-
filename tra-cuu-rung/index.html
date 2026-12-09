@@ -90,14 +90,6 @@ button,input,select{font:inherit;color:inherit}
 .it i{width:10px;height:28px;border-radius:2px}
 .it small{display:block;color:var(--mute);font-size:13px}
 .it em{font-style:normal;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cal{position:absolute;right:12px;bottom:24px;z-index:1000;background:rgba(255,255,255,.95);color:#13201a;border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 1px 4px #0003;display:grid;gap:6px;justify-items:center}
-.cal .pad{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:3px}
-.cal button{border:1px solid #0003;background:#fff;border-radius:6px;cursor:pointer;font-size:16px;color:#13201a}
-.cal button:focus-visible{outline:3px solid var(--acc)}
-.cal select{font-size:13px;border:1px solid #0003;border-radius:6px;padding:2px 4px;background:#fff;color:#13201a}
-.cal output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.calbtn{position:absolute;right:12px;bottom:24px;z-index:1000;border:1px solid #0003;background:#fff;color:#13201a;border-radius:8px;height:40px;padding:0 12px;font-size:14px;cursor:pointer;box-shadow:0 1px 4px #0003}
-@media(max-width:600px){.cal,.calbtn{bottom:auto;top:60px}}
 @media(max-width:860px){.work{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);max-height:none}#list{max-height:420px}}
 @media(max-width:600px){.mapw{min-height:480px}.leg{grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;right:12px;padding:6px 8px}.leg label{grid-column:1/-1}}
 </style>
@@ -107,8 +99,6 @@ button,input,select{font:inherit;color:inherit}
 <div class="seg" role="group" aria-label="Tô màu theo"><button id="m1" aria-pressed="true">Cộng đồng</button><button id="m2" aria-pressed="false">Kết quả đối chiếu</button></div>
 <div class="warn" id="warn">Khung xem này chặn tải ảnh nền. Mở bản GitHub Pages để xem ảnh vệ tinh.</div>
 <div class="leg" id="leg"></div>
-<button class="calbtn" id="calbtn">Chỉnh lệch nền</button>
-<div class="cal" id="cal" hidden><b>Dời ranh lô cho khớp ảnh</b><div class="pad"><span></span><button data-d="n" aria-label="Lên Bắc">↑</button><span></span><button data-d="w" aria-label="Sang Tây">←</button><button data-d="0" aria-label="Về 0" style="font-size:12px">0</button><button data-d="e" aria-label="Sang Đông">→</button><span></span><button data-d="s" aria-label="Xuống Nam">↓</button><span></span></div><label>Bước <select id="step"><option>1</option><option selected>5</option><option>20</option><option>100</option></select> m</label><output id="off">Bắc 0 m · Đông 0 m</output><button id="calx" style="font-size:13px;padding:4px 10px">Đóng</button></div>
 </div>
 <aside class="side">
 <div class="srch"><label for="q">Tìm theo số vào sổ, số phát hành, ký hiệu lô, tên buôn</label><input id="q" type="search" placeholder="vd: CH00041, 708685, Kmăl, IIIA1" autocomplete="off"></div>
@@ -221,7 +211,6 @@ document.addEventListener('click',e=>{
 });
 $('m1').onclick=()=>{mode='cd';paint();if(sel!=null)card(sel)};$('m2').onclick=()=>{mode='kq';paint();if(sel!=null)card(sel)};
 $('q').addEventListener('input',list);
-let dN=0,dE=0;const base={};F.forEach(f=>{if(lay[f.i])base['f'+f.i]=lay[f.i].getLatLngs()[0].map(p=>[p.lat,p.lng])});O.forEach(j=>base['o'+j]=olay[j].getLatLngs()[0].map(p=>[p.lat,p.lng]));const mk=[];lbls.eachLayer(m=>mk.push([m,m.getLatLng().lat,m.getLatLng().lng]));function shift(){const dl=dN/111320,dn=dE/(111320*Math.cos(12.465*Math.PI/180));F.forEach(f=>{if(lay[f.i])lay[f.i].setLatLngs(base['f'+f.i].map(([a,b])=>[a+dl,b+dn]))});O.forEach(j=>olay[j].setLatLngs(base['o'+j].map(([a,b])=>[a+dl,b+dn])));mk.forEach(([m,a,b])=>m.setLatLng([a+dl,b+dn]));$('off').textContent=`Bắc ${dN>0?'+':''}${dN} m · Đông ${dE>0?'+':''}${dE} m`;window.__offset={dN,dE}}$('calbtn').onclick=()=>{$('cal').hidden=false;$('calbtn').hidden=true};$('calx').onclick=()=>{$('cal').hidden=true;$('calbtn').hidden=false};$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const s=+$('step').value,d=b.dataset.d;if(d==='n')dN+=s;if(d==='s')dN-=s;if(d==='e')dE+=s;if(d==='w')dE-=s;if(d==='0'){dN=0;dE=0}shift()});['cal','calbtn'].forEach(id=>{L.DomEvent.disableClickPropagation($(id));L.DomEvent.disableScrollPropagation($(id))});
 fitAll();zoomCls();paint();card(null);list();
 const ro=new ResizeObserver(()=>map.invalidateSize());ro.observe($('mw'));
 }
