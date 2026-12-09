@@ -150,6 +150,7 @@ const $=id=>document.getElementById(id);
 let mode='cd',sel=null,flt=null,op=0.35;
 F.forEach((f,i)=>{f.i=i;f.s=fold([f.ch,f.sr,f.cd,'lo '+f.lo,'lô '+f.lo,f.tk,f.kh].join(' '))});
 const map=L.map('map',{zoomControl:false,preferCanvas:false,maxZoom:19});
+map.setView([12.465,108.12],13);
 L.control.zoom({position:'topright'}).addTo(map);
 const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics'});
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
